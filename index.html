@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F1E">
+<title>Celebra Show 2026 · Roteiro</title>
+<style>
+  :root {
+    --bg:        #0A0F1E;
+    --surface:   #131929;
+    --card:      #1A2238;
+    --border:    #253047;
+    --gold:      #E8A730;
+    --gold-dim:  #9A6E20;
+    --teal:      #3ECFB2;
+    --teal-dim:  #1A6E5E;
+    --red:       #E85F3A;
+    --text:      #EEF0F8;
+    --muted:     #7A85A3;
+    --tag-bg:    #202C45;
+    --radius:    12px;
+    --font-body: 'Georgia', serif;
+    --font-ui:   -apple-system, 'Helvetica Neue', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 100vh;
+    overscroll-behavior: none;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 18px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 {
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: normal;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  header p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* TAB NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 57px;
+    z-index: 100;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 10px 14px;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+    min-width: 68px;
+  }
+  nav button .ico { font-size: 16px; }
+  nav button.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 16px; padding-bottom: 40px; }
+  .section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .card-header {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    padding: 14px 16px;
+    user-select: none;
+  }
+  .card-header .title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .card-header .ico { font-size: 17px; }
+  .chevron {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform .25s;
+  }
+  .card.open .chevron { transform: rotate(180deg); }
+  .card-body {
+    display: none;
+    padding: 4px 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+
+  /* CHECKLIST */
+  .check-group { margin-bottom: 14px; }
+  .check-group-title {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 14px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-item {
+    align-items: flex-start;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type=checkbox] { display: none; }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, border-color .15s;
+    font-size: 12px;
+    color: transparent;
+  }
+  .check-item.checked .check-box {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .check-item.checked .check-text { color: var(--muted); text-decoration: line-through; }
+  .check-text { font-size: 14px; line-height: 1.4; }
+  .check-sub { font-size: 11px; color: var(--muted); margin-top: 1px; display: block; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; margin-bottom: 14px; }
+  .tl-dot {
+    position: absolute;
+    left: -17px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg);
+  }
+  .tl-dot.teal { background: var(--teal); }
+  .tl-dot.red  { background: var(--red); }
+  .tl-dot.muted { background: var(--muted); }
+  .tl-time {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+  }
+  .tl-time.teal { color: var(--teal); }
+  .tl-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+  /* ALERT BOX */
+  .alert {
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .alert.gold  { background: rgba(232,167,48,.12); border: 1px solid rgba(232,167,48,.3); }
+  .alert.teal  { background: rgba(62,207,178,.10); border: 1px solid rgba(62,207,178,.3); }
+  .alert.red   { background: rgba(232,95,58,.10);  border: 1px solid rgba(232,95,58,.3);  }
+  .alert .ico  { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert strong { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+
+  /* TAGS */
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 9px;
+    margin: 3px 3px 3px 0;
+    color: var(--muted);
+  }
+  .tag.gold   { color: var(--gold);  border-color: var(--gold-dim); background: rgba(232,167,48,.1); }
+  .tag.teal   { color: var(--teal);  border-color: var(--teal-dim); background: rgba(62,207,178,.1); }
+  .tag.red    { color: var(--red);   border-color: rgba(232,95,58,.4); background: rgba(232,95,58,.1); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+  /* PILL HEADER */
+  .pill-header {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    margin-top: 4px;
+  }
+  .pill {
+    background: var(--gold);
+    border-radius: 20px;
+    color: #0A0F1E;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    text-transform: uppercase;
+  }
+  .pill.teal { background: var(--teal); }
+  .pill.muted { background: var(--border); color: var(--muted); }
+
+  /* PLACE CARD */
+  .place {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 11px 13px;
+  }
+  .place-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .place-addr { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .place-note { font-size: 12px; color: var(--text); line-height: 1.4; }
+
+  /* ABORDAGEM */
+  .tip-block { margin-bottom: 14px; }
+  .tip-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 7px;
+  }
+  .tip-q {
+    background: var(--tag-bg);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 6px;
+    padding: 8px 11px;
+  }
+  .tip-q.teal { border-left-color: var(--teal); }
+  .tip-q.muted { border-left-color: var(--muted); }
+
+  /* SECTION TITLE */
+  .sec-title {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--gold);
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+  .sec-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* INSUMOS */
+  .loja-card {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+  }
+  .loja-name { font-size: 14px; font-weight: 600; color: var(--gold); margin-bottom: 3px; }
+  .loja-addr { font-size: 12px; color: var(--text); margin-bottom: 2px; }
+  .loja-hora { font-size: 11px; color: var(--teal); }
+
+  /* PRODUCT LIST */
+  .prod-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  /* NOTES AREA */
+  .note-area {
+    width: 100%;
+    background: var(--tag-bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    min-height: 90px;
+    outline: none;
+    padding: 12px;
+    resize: vertical;
+  }
+  .note-area::placeholder { color: var(--muted); }
+  .note-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.04em; }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-bar {
+    background: var(--border);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius: 4px;
+    height: 100%;
+    transition: width .3s;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* SCROLL TO TOP */
+  .scroll-hint { text-align: center; padding: 20px 0 10px; }
+  .scroll-hint button {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 7px 18px;
+  }
+
+  /* EDIT NOTE */
+  .edit-note {
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    padding: 8px;
+    margin-top: 8px;
+  }
+
+  @media (min-width: 600px) {
+    .section { max-width: 520px; margin: 0 auto; }
+    nav { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✦ Celebra Show 2026</h1>
+  <p>30/05 – 03/06 · São Paulo, SP</p>
+</header>
+
+<nav id="nav">
+  <button class="active" onclick="show('checklist',this)">
+    <span class="ico">✅</span>Checklist
+  </button>
+  <button onclick="show('ida',this)">
+    <span class="ico">🚗</span>Ida
+  </button>
+  <button onclick="show('feira',this)">
+    <span class="ico">📅</span>Feira
+  </button>
+  <button onclick="show('abordagem',this)">
+    <span class="ico">💼</span>Negócios
+  </button>
+  <button onclick="show('lazer',this)">
+    <span class="ico">🌆</span>Lazer
+  </button>
+  <button onclick="show('insumos',this)">
+    <span class="ico">🕯️</span>Insumos
+  </button>
+  <button onclick="show('volta',this)">
+    <span class="ico">🔙</span>Volta
+  </button>
+</nav>
+
+<!-- ======================== CHECKLIST ======================== -->
+<div id="checklist" class="section active">
+  <div class="sec-title">Checklist</div>
+  <div class="sec-sub">Marque cada item antes de sair</div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progress-text">0 de 0 itens</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- VEÍCULO -->
+  <div class="check-group-title">🚗 Veículo</div>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Tanque cheio antes de sair
+      <span class="check-sub">Abastece em Santo Antônio do Monte, não na estrada</span>
+    </div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Calibrar pneus (inclusive estepe)
+      <span class="check-sub">Pressão recomendada Duster 2023: ~32 psi dianteiro, 35 traseiro carregado</span>
+    </div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Verificar nível de óleo e água</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">GPS configurado — apartamento SP
+      <span class="check-sub">Praça da República, 411 – República, SP</span>
+    </div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Documentos do carro (CRLV, CNH)</div>
+  </label>
+
+  <!-- HOSPEDAGEM -->
+  <div class="check-group-title">🏠 Hospedagem</div>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Confirmar reserva Airbnb
+      <span class="check-sub">Código: HMQJ2MH32D · Check-in 15h do dia 30/05</span>
+    </div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Salvar contato do anfitrião no celular</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Confirmar disponibilidade de garagem</div>
+  </label>
+
+  <!-- NEGÓCIOS -->
+  <div class="check-group-title">💼 Negócios</div>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Cartões de visita: Domos Digital</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Cartões de visita: Fábrica de Velas</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Caderno + caneta para anotações rápidas</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Celular com espaço livre para fotos de referência</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Instagram e LinkedIn atualizados dos dois negócios</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Lista de insumos para velas (lembrancinhas sobrinho)
+      <span class="check-sub">Quantidades calculadas: cera, essências, frascos, pavios, embalagens</span>
+    </div>
+  </label>
+
+  <!-- PESSOAL -->
+  <div class="check-group-title">🎒 Pessoal</div>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Roupas para 4 dias + extra</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Calçados confortáveis para caminhar na feira
+      <span class="check-sub">6h de feira por dia: priorize amortecimento!</span>
+    </div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Remédios e medicamentos habituais
+      <span class="check-sub">Inclusive os necessários para as paradas na estrada</span>
+    </div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Itens de higiene pessoal (4 dias)</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Carregador do celular + power bank</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Fone de ouvido (viagem + fair)</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">App Uber instalado e configurado</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Cartão de débito/crédito + dinheiro em espécie</div>
+  </label>
+  <label class="check-item" onclick="toggle(this)">
+    <input type="checkbox"><div class="check-box">✓</div>
+    <div class="check-text">Lanche para a viagem de ida
+      <span class="check-sub">Água, biscoitos, fruta — para não passar mal no caminho</span>
+    </div>
+  </label>
+
+  <div class="edit-note">💡 Os itens marcados são salvos automaticamente neste dispositivo.</div>
+</div>
+
+<!-- ======================== IDA ======================== -->
+<div id="ida" class="section">
+  <div class="sec-title">Viagem de Ida</div>
+  <div class="sec-sub">Sábado, 30 de maio · Santo Antônio do Monte → São Paulo</div>
+
+  <div class="alert gold">
+    <span class="ico">⚠️</span>
+    <div><strong>Atenção antes de sair</strong>Tanque cheio em Samonte. Saída entre 6h e 6h30 para chegar antes do trânsito pesado em SP.</div>
+  </div>
+
+  <div class="card open">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🗺️</span> Rota Recomendada</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="tag">MG-164</div>
+      <div class="tag">MG-050 (dir. Formiga)</div>
+      <div class="tag">BR-354</div>
+      <div class="tag gold">BR-381 Fernão Dias</div>
+      <div class="tag">São Paulo</div>
+      <hr class="divider">
+      <div style="font-size:13px;color:var(--muted);line-height:1.6;">
+        Distância total: ~470 km · Tempo estimado (com paradas): 7–8 horas
+      </div>
+    </div>
+  </div>
+
+  <div class="card open">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">⏱️</span> Cronograma da Viagem</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">6h00 – 6h30</div>
+          <div class="tl-title">Partida de Santo Antônio do Monte</div>
+          <div class="tl-desc">Saia com o tanque cheio. Leve lanches e água na mochila.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">~8h00 – 8h45 · 1ª PARADA</div>
+          <div class="tl-title">Graal Perdões — km 685, BR-381</div>
+          <div class="tl-desc">Banheiro, café da manhã, descanso. <strong style="color:var(--gold)">Abasteça aqui</strong> — ainda restam ~365 km até SP. Duração: 35–45 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">~11h30 – 12h00 · 2ª PARADA</div>
+          <div class="tl-title">Frango Assado (km 29,5) ou Graal Mairiporã (km 61,5)</div>
+          <div class="tl-desc">Última parada antes de SP. Banheiro, água, estica as pernas. Prepare-se para o trânsito urbano. Duração: 15–20 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">3ª PARADA (opcional)</div>
+          <div class="tl-title">Qualquer posto estruturado entre Perdões e Mairiporã</div>
+          <div class="tl-desc">Se precisar. A BR-381 tem boa oferta de postos.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot red"></div>
+          <div class="tl-time" style="color:var(--red)">~13h30 – 14h30</div>
+          <div class="tl-title">Chegada — Praça da República, 411, SP</div>
+          <div class="tl-desc">Estacione o carro na garagem. Não use mais o carro em SP — use Uber.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">15h00</div>
+          <div class="tl-title">Check-in no apartamento</div>
+          <div class="tl-desc">Apto 2316. Descanse, organize as malas, explore o bairro no período da tarde.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">⛽</span> Pontos de Atenção</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="alert red"><span class="ico">🚦</span><div><strong>Radar</strong>A BR-381 tem muitos radares. Respeite os limites variáveis da via.</div></div>
+      <div class="alert gold"><span class="ico">🕐</span><div><strong>Horário</strong>Não saia depois das 8h. O trânsito na entrada de SP no sábado ao meio-dia é pesado.</div></div>
+      <div class="alert teal"><span class="ico">💧</span><div><strong>Saúde</strong>Hidrate-se durante a viagem. Use o app do Waze para monitorar obras e acidentes em tempo real.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">📝</span> Notas da Viagem</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="note-label">Adicione informações ou lembretes</div>
+      <textarea class="note-area" placeholder="Ex.: levar comprovante do Airbnb, cuidar da saída antes das 6h30..." onchange="saveNote('nota-ida',this.value)" id="nota-ida"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== FEIRA ======================== -->
+<div id="feira" class="section">
+  <div class="sec-title">Cronograma da Feira</div>
+  <div class="sec-sub">Celebra Show · Expo Center Norte · 31/05 a 02/06</div>
+
+  <div class="alert teal">
+    <span class="ico">📌</span>
+    <div><strong>Base de operação</strong>Expo Center Norte · Rua José Bernardo Pinto, 333, Vila Guilherme · Uber do apartamento: ~R$ 30–45 por trecho</div>
+  </div>
+
+  <!-- DIA 1 -->
+  <div class="card open">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title">
+        <span class="ico">☀️</span>
+        <div>
+          <div>Dia 1 · Domingo 31/05</div>
+          <div style="font-size:11px;font-weight:400;color:var(--muted);">Mapeamento + Clientes Principais</div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">8h00</div>
+          <div class="tl-desc">Café da manhã no apartamento</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">9h15</div>
+          <div class="tl-desc">Uber para o Expo Center Norte</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">10h00 – 12h00</div>
+          <div class="tl-title">Mapeamento Geral</div>
+          <div class="tl-desc">Visão panorâmica da feira. Localize os stands de Tema Festas, Top Festas e Fantasminha. Identifique expositores de interesse para Domos Digital e Fábrica de Velas.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">12h00 – 13h00</div>
+          <div class="tl-desc">Almoço · Norte Shopping (colado à feira) ou praça de alimentação interna</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time">13h00 – 15h30</div>
+          <div class="tl-title">Visita: Tema Festas + Top Festas</div>
+          <div class="tl-desc">Relacionamento e escuta ativa. Veja a seção "Negócios" para as perguntas certas.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">15h30 – 16h00</div>
+          <div class="tl-title">Registro de Referências</div>
+          <div class="tl-desc">Fotos por categoria. Anotações imediatas. Organize já: Domos / Velas / Prospects.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot red"></div>
+          <div class="tl-time" style="color:var(--red)">16h00</div>
+          <div class="tl-title">Retorno</div>
+          <div class="tl-desc">Uber para o apartamento. Tempo livre à noite.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 2 -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title">
+        <span class="ico">🌤️</span>
+        <div>
+          <div>Dia 2 · Segunda 01/06</div>
+          <div style="font-size:11px;font-weight:400;color:var(--muted);">Fantasminha + Análise de Mercado</div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">8h00</div>
+          <div class="tl-desc">Café da manhã</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">9h30</div>
+          <div class="tl-desc">Uber para o Expo Center Norte</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time">10h00 – 12h00</div>
+          <div class="tl-title">Visita: Fantasminha</div>
+          <div class="tl-desc">Chegue sem pressa. Relacionamento, escuta, perguntas estratégicas. Use as dicas da aba "Negócios".</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">12h00 – 13h00</div>
+          <div class="tl-desc">Almoço</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">13h00 – 15h30</div>
+          <div class="tl-title">Análise de Mercado Profunda</div>
+          <div class="tl-desc">Percorra com olhos estratégicos: o que o mercado pede? Quais novidades de produto, embalagem, tecnologia, decoração de eventos? O que serve para Domos Digital? Para Fábrica de Velas?</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">15h30 – 16h00</div>
+          <div class="tl-desc">Organização de contatos e síntese do dia</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot red"></div>
+          <div class="tl-time" style="color:var(--red)">16h00</div>
+          <div class="tl-desc">Retorno · Tempo livre à noite</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 3 -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title">
+        <span class="ico">🛍️</span>
+        <div>
+          <div>Dia 3 · Terça 02/06</div>
+          <div style="font-size:11px;font-weight:400;color:var(--muted);">Manhã: Insumos · Tarde: Prospecção</div>
+        </div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="alert gold">
+        <span class="ico">🕯️</span>
+        <div><strong>Manhã reservada para compras</strong>Rua Silveira Martins / Tabatinguera — lojas de insumos para velas. Veja a aba "Insumos" para a lista completa.</div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">8h00 – 8h30</div>
+          <div class="tl-title">Saída para compras de insumos</div>
+          <div class="tl-desc">Uber para Rua Silveira Martins / Rua Tabatinguera (Centro, ~10 min). Área próxima ao Metrô Sé.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">8h30 – 12h00</div>
+          <div class="tl-title">Compras de Insumos para Velas</div>
+          <div class="tl-desc">Cera vegetal, essências, frascos, pavios, embalagens. Leve a lista calculada! Veja aba "Insumos".</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">12h00 – 13h00</div>
+          <div class="tl-desc">Almoço na região central</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">13h00 – 13h30</div>
+          <div class="tl-desc">Uber para Expo Center Norte</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">14h00 – 19h00</div>
+          <div class="tl-title">Prospecção e Follow-ups</div>
+          <div class="tl-desc">Retorne aos prospects mais promissores do dia anterior. Networking. Catálogos. Últimas referências fotográficas.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot red"></div>
+          <div class="tl-time" style="color:var(--red)">~19h00</div>
+          <div class="tl-desc">Retorno · Jantar especial (última noite em SP)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">📝</span> Notas da Feira</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="note-label">Anotações rápidas durante os dias na feira</div>
+      <textarea class="note-area" placeholder="Contatos, observações, ideias, leads..." style="min-height:120px;" onchange="saveNote('nota-feira',this.value)" id="nota-feira"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== ABORDAGEM ======================== -->
+<div id="abordagem" class="section">
+  <div class="sec-title">Negócios</div>
+  <div class="sec-sub">Abordagem, perguntas e prospecção</div>
+
+  <div class="alert gold">
+    <span class="ico">💡</span>
+    <div><strong>Princípio central</strong>Ouça primeiro, fale depois. A primeira conversa é de escuta, não de venda. Quem pergunta bem, vende sem precisar vender.</div>
+  </div>
+
+  <!-- CLIENTES -->
+  <div class="card open">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🤝</span> Clientes: Tema Festas, Top Festas, Fantasminha</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="tip-block">
+        <div class="tip-label">Abertura</div>
+        <div class="tip-q">"Como tá o movimento de vocês aqui na feira? O que está chamando mais atenção esse ano?"</div>
+        <div class="tip-q">"Comparado ao ano passado, o que vocês sentiram de diferente no mercado?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Entender a dor</div>
+        <div class="tip-q">"Qual é o maior desafio que os seus clientes te trazem hoje?"</div>
+        <div class="tip-q">"Tem alguma demanda que você recebe mas ainda não consegue atender?"</div>
+        <div class="tip-q">"O que faz um fornecedor ou parceiro ser insubstituível pra você?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Oportunidade</div>
+        <div class="tip-q">"Se você pudesse resolver um problema no seu negócio agora, qual seria?"</div>
+        <div class="tip-q teal">"Como a gente pode ser ainda mais útil para você? Tem algo que a gente poderia fazer diferente?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Mercado</div>
+        <div class="tip-q">"O que você vê de tendência forte para o segundo semestre?"</div>
+        <div class="tip-q">"O digital/tecnologia tá mudando algo no seu segmento? Como seus clientes reagem a isso?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Encerramento</div>
+        <div class="tip-q muted">"Posso te mandar um WhatsApp depois da feira com uma ideia que acho que pode te interessar?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROSPECÇÃO -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🎯</span> Prospecção: Novos Clientes</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="tip-block">
+        <div class="tip-label">Antes de abordar</div>
+        <div class="tip-q muted">Observe 30 segundos o stand. O que vendem? Qual é o perfil? Isso informa a abordagem.</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Abertura natural</div>
+        <div class="tip-q">"Vocês estão aqui com foco em quê? Crescimento de linha ou prospecção?"</div>
+        <div class="tip-q">"Qual é o produto que mais está chamando atenção aqui no stand de vocês?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Identificar a dor</div>
+        <div class="tip-q">"O que o seu cliente final mais valoriza em festas e eventos hoje?"</div>
+        <div class="tip-q">"Tem algo que você ainda não consegue oferecer mas vê demanda?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Apresentação (curta e direta)</div>
+        <div class="tip-q teal">"Trabalho com duas empresas: uma de soluções digitais para eventos, outra de velas artesanais personalizadas. Se você tiver interesse, posso te contar mais e ver se faz sentido pro seu negócio."</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Captura de contato</div>
+        <div class="tip-q">"Posso te seguir no Instagram? Assim você vê o trabalho e me chama se quiser conversar."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMOS DIGITAL -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🎪</span> Domos Digital — Perguntas Estratégicas</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="tip-block">
+        <div class="tip-label">Contexto e mapeamento</div>
+        <div class="tip-q">"Seus clientes já pedem algo diferente, mais imersivo, mais tecnológico nos eventos?"</div>
+        <div class="tip-q">"Como é a experiência de entretenimento nos eventos que você atende hoje?"</div>
+        <div class="tip-q">"O que chamaria mais atenção nos eventos do seu nicho em termos de visual e experiência?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Gatilho de interesse</div>
+        <div class="tip-q teal">"Se o convidado do evento tiver uma experiência que nunca esquece, isso impacta o seu negócio de alguma forma?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FÁBRICA DE VELAS -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🕯️</span> Fábrica de Velas — Perguntas Estratégicas</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="tip-block">
+        <div class="tip-label">Mapeamento</div>
+        <div class="tip-q">"Lembrancinhas de evento ainda têm muita demanda com seu cliente? O que mais saí?"</div>
+        <div class="tip-q">"Velas personalizadas aparecem nas festas que vocês atendem? Como o cliente reage?"</div>
+        <div class="tip-q">"Você fornece ou indica fornecedores de lembrancinhas? Tem parceiros nessa linha hoje?"</div>
+      </div>
+      <div class="tip-block">
+        <div class="tip-label">Abertura de parceria</div>
+        <div class="tip-q teal">"A gente produz velas artesanais personalizadas — nome, fragrância, embalagem. Se fizer sentido, posso te mandar um catálogo depois da feira."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DICAS OPERACIONAIS -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">⚡</span> Dicas Operacionais na Feira</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="tip-q muted">Anote nome, empresa e "dor principal" imediatamente após cada conversa. Não confie na memória ao fim do dia.</div>
+      <div class="tip-q muted">Conecte no Instagram ou LinkedIn na hora, enquanto a conversa ainda está fresca.</div>
+      <div class="tip-q muted">Não tente visitar tudo. Profundidade com poucos vale mais que superficialidade com muitos.</div>
+      <div class="tip-q muted">Hidrate-se e coma bem. Energia baixa = conversa ruim.</div>
+      <div class="tip-q muted">Organize as fotos por categoria no momento: crie pastas "Domos Digital", "Velas", "Prospects" no celular.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== LAZER ======================== -->
+<div id="lazer" class="section">
+  <div class="sec-title">Lazer · SP</div>
+  <div class="sec-sub">Após a feira · Tempo livre · Perto do apartamento</div>
+
+  <div class="alert teal">
+    <span class="ico">📍</span>
+    <div><strong>Base</strong>Praça da República, 411 — República, SP. Região central, bem servida de Uber.</div>
+  </div>
+
+  <!-- RESTAURANTES -->
+  <div class="card open">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🍽️</span> Restaurantes — Perto do Apartamento</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="place">
+        <div class="place-name">Família Mancini</div>
+        <div class="place-addr">Rua Avanhandava — Centro (5 min a pé)</div>
+        <div class="place-note">Rua inteira de restaurantes italianos tradicionais. Ambiente animado, ótimo para jantar com qualidade. Um dos clássicos absolutos de SP.</div>
+        <div style="margin-top:5px;"><span class="tag gold">Italiano</span><span class="tag">Noite</span><span class="tag">Tradicional</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Bar da Dona Onça</div>
+        <div class="place-addr">Av. Ipiranga, 200 · Edifício Copan (5 min a pé)</div>
+        <div class="place-note">Cozinha brasileira com personalidade. No icônico Edifício Copan. Petiscos, pratos do dia, carta de vinhos extensa.</div>
+        <div style="margin-top:5px;"><span class="tag gold">Brasileiro</span><span class="tag">Noite</span><span class="tag">Icônico</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Esther Rooftop</div>
+        <div class="place-addr">Rua Basílio da Gama, 29 · República (3 min a pé)</div>
+        <div class="place-note">No 11º andar do Edifício Esther. Vista privilegiada para a Praça da República. Drinks e jantar. Excelente para a última noite em SP.</div>
+        <div style="margin-top:5px;"><span class="tag gold">Rooftop</span><span class="tag">Romântico</span><span class="tag">Vista Panorâmica</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Casa do Porco</div>
+        <div class="place-addr">R. Araújo, 124 · República (8 min a pé)</div>
+        <div class="place-note">Um dos restaurantes mais reconhecidos do Brasil. Gastronomia de referência nacional. Fila, mas vale. Reserve ou chegue cedo.</div>
+        <div style="margin-top:5px;"><span class="tag gold">Alta Gastronomia</span><span class="tag">Fila esperada</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Ponto Chic</div>
+        <div class="place-addr">Largo do Paissandu · Centro (10 min a pé)</div>
+        <div class="place-note">Inaugurado em 1922. Lugar de Mario de Andrade e Monteiro Lobato. O famoso "Bauru" original. Histórico, acessível e saboroso.</div>
+        <div style="margin-top:5px;"><span class="tag">Tradicional</span><span class="tag teal">Barato</span><span class="tag">Histórico</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Norte Shopping — Praça de Alimentação</div>
+        <div class="place-addr">Colado ao Expo Center Norte · Vila Guilherme</div>
+        <div class="place-note">Ideal para almoço nos dias de feira. Variedade, praticidade, AC. Evita deslocamento extra no meio do dia.</div>
+        <div style="margin-top:5px;"><span class="tag">Próximo à Feira</span><span class="tag teal">Prático</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAFETERIAS -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">☕</span> Cafeterias — Centro Histórico</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="place">
+        <div class="place-name">Café Girondino</div>
+        <div class="place-addr">Centro — desde 1875</div>
+        <div class="place-note">O café mais antigo de São Paulo. Reaberto, com novo cardápio. Ambiente histórico, muito procurado por turistas e paulistanos.</div>
+        <div style="margin-top:5px;"><span class="tag gold">Histórico</span><span class="tag">1875</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Café Martinelli</div>
+        <div class="place-addr">Edifício Martinelli · Centro</div>
+        <div class="place-note">No arranha-céu mais antigo de SP. Simpático, bom serviço. Uma experiência com história embutida.</div>
+        <div style="margin-top:5px;"><span class="tag">Especial</span><span class="tag gold">Vista</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Badaró Caffé</div>
+        <div class="place-addr">Rua do Badaró · Centro</div>
+        <div class="place-note">Contemporâneo, boa opção para uma pausa no meio da tarde. Ambiente tranquilo.</div>
+        <div style="margin-top:5px;"><span class="tag teal">Contemporâneo</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">For Quality</div>
+        <div class="place-addr">Rua Quinze de Novembro, 317 · Centro</div>
+        <div class="place-note">Restaurante e cafeteria. Funciona durante o dia, boa estrutura.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPINGS -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🏬</span> Shoppings</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="place">
+        <div class="place-name">Shopping República</div>
+        <div class="place-addr">Colado ao apartamento · República</div>
+        <div class="place-note">O mais próximo. Praça de alimentação, cinema, lojas diversas. Conveniente para uma noite descomplicada.</div>
+        <div style="margin-top:5px;"><span class="tag teal">Ao lado</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Shopping Pátio Higienópolis</div>
+        <div class="place-addr">~15 min de Uber do apartamento</div>
+        <div class="place-note">Sofisticado, amplo, boa gastronomia. Ótima opção para uma saída mais tranquila e refinada após a feira.</div>
+        <div style="margin-top:5px;"><span class="tag gold">Sofisticado</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Shopping Paulista</div>
+        <div class="place-addr">Av. Paulista · ~15 min de Uber</div>
+        <div class="place-note">Na famosa Avenida Paulista. Pode ser combinado com um passeio pela av. após a visita.</div>
+      </div>
+      <div class="place">
+        <div class="place-name">Norte Shopping</div>
+        <div class="place-addr">Colado ao Expo Center Norte · Vila Guilherme</div>
+        <div class="place-note">Quando vierem da feira, fácil de passar antes de pegar Uber de volta.</div>
+        <div style="margin-top:5px;"><span class="tag">Próximo à Feira</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARES / ENTRETENIMENTO -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🌃</span> Bares e Entretenimento</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="place">
+        <div class="place-name">Ramona</div>
+        <div class="place-addr">Av. São Luís, 282 · República</div>
+        <div class="place-note">Bar descontraído, rock, drinks, mesas na calçada. No coração da República. Bom para uma noite mais leve.</div>
+      </div>
+      <div class="place">
+        <div class="place-name">Rua Avanhandava</div>
+        <div class="place-addr">Centro · 5 min a pé</div>
+        <div class="place-note">Rua inteira dedicada a bares e restaurantes. Movimentada até perto das 23h. Boa pedida para qualquer noite da semana.</div>
+        <div style="margin-top:5px;"><span class="tag gold">Recomendado</span></div>
+      </div>
+      <div class="place">
+        <div class="place-name">Largo do Arouche</div>
+        <div class="place-addr">10 min a pé do apartamento</div>
+        <div class="place-note">Praça animada, boa movimentação. Bom ponto de partida para explorar a noite no Centro.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert gold">
+    <span class="ico">⚠️</span>
+    <div><strong>Segurança</strong>O Centro de SP à noite exige atenção. Prefira se deslocar de Uber entre pontos. Evite caminhar muito longe do apartamento após as 22h em ruas escuras.</div>
+  </div>
+</div>
+
+<!-- ======================== INSUMOS ======================== -->
+<div id="insumos" class="section">
+  <div class="sec-title">Insumos para Velas</div>
+  <div class="sec-sub">Manhã de terça, 02/06 · Rua Silveira Martins + Tabatinguera</div>
+
+  <div class="alert teal">
+    <span class="ico">📍</span>
+    <div><strong>A área certa</strong>Rua Silveira Martins e Rua Tabatinguera, Centro histórico. Cluster de lojas de essências e insumos desde os anos 1980. Estação de Metrô mais próxima: Sé. De Uber do apartamento: ~10 min.</div>
+  </div>
+  <div class="alert gold">
+    <span class="ico">🕐</span>
+    <div><strong>Horário da terça-feira (02/06)</strong>A maioria das lojas abre entre 8h e 10h e funciona até 17h–18h. Chegue cedo para ter mais tempo.</div>
+  </div>
+
+  <!-- LOJAS -->
+  <div class="card open">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🗺️</span> Lojas — Paraíso das Essências (Rede)</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="loja-card">
+        <div class="loja-name">Paraíso das Essências</div>
+        <div class="loja-addr">Rua Tabatinguera, 147 · Centro</div>
+        <div class="loja-hora">Seg–Sex: 10h–20h · Sáb: 10h–17h</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">Paraíso das Essências</div>
+        <div class="loja-addr">Rua Tabatinguera, 187 · Centro</div>
+        <div class="loja-hora">Seg–Sex: 8h10–18h10 · Sáb: 8h10–13h</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">Paraíso das Essências</div>
+        <div class="loja-addr">Rua Silveira Martins, 33 · Centro</div>
+        <div class="loja-hora">Seg–Sex: 8h–17h · Sáb: 8h–13h</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">Paraíso das Essências</div>
+        <div class="loja-addr">Rua Silveira Martins, 64/62 · Centro</div>
+        <div class="loja-hora">Seg–Sex: 8h30–18h30 · Sáb: 8h30–15h</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">Paraíso das Essências</div>
+        <div class="loja-addr">Rua do Carmo, 211 · Centro</div>
+        <div class="loja-hora">Seg–Sex: 8h–18h · Sáb: 8h–13h</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">Paraíso das Essências</div>
+        <div class="loja-addr">Rua Anita Garibaldi, 51 · Centro (Sé)</div>
+        <div class="loja-hora">Seg–Sex: 8h30–18h30 · Sáb: 8h30–13h</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">Paraíso das Essências</div>
+        <div class="loja-addr">Rua das Carmelitas, 137 · Centro</div>
+        <div class="loja-hora">Seg–Sex: 8h–17h · Sáb: 8h–13h</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🏪</span> Outras Lojas da Área</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="loja-card">
+        <div class="loja-name">Central das Essências</div>
+        <div class="loja-addr">Rua Tabatinguera, 77 · Centro</div>
+        <div class="loja-hora">Seg–Sex: horário comercial</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">SC Loja das Essências</div>
+        <div class="loja-addr">Rua Tabatinguera, 209 · Centro</div>
+        <div class="loja-hora">(11) 3106-7260</div>
+      </div>
+      <div class="loja-card">
+        <div class="loja-name">Rua 25 de Março</div>
+        <div class="loja-addr">Centro · ~5 min de Uber da Rua Silveira Martins</div>
+        <div class="loja-hora">Compras no atacado: embalagens, fitas, caixinhas, papel decorativo, laços, etiquetas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O QUE COMPRAR -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">🧾</span> Lista de Compras — Insumos</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="check-group-title" style="margin-top:0;">Matéria-prima para velas</div>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Cera vegetal (soja, coco ou palma)
+          <span class="check-sub">Calcule: ~120–150g de cera por vela pequena</span>
+        </div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Cera de parafina (opcional, para moldes)</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Essências / fragrâncias
+          <span class="check-sub">Sugestões para recém-nascido: algodão, talco, lavanda, baunilha</span>
+        </div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Fixador de essência (aumenta a durabilidade do aroma)</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Pavios para vela (tamanho adequado ao diâmetro dos frascos)</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Sustentadores / centralizadores de pavio</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Corantes para vela (cores suaves para recém-nascido)
+          <span class="check-sub">Azul bebê, rosa, branco, amarelo suave</span>
+        </div>
+      </label>
+      <div class="check-group-title">Frascos e embalagens</div>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Copos/frascos de vidro para vela
+          <span class="check-sub">Calcule a quantidade: 1 frasco por lembrança</span>
+        </div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Tampas para os frascos (opcional)</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Caixinhas de presente (kraft ou personalizadas)</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Papel de seda / enchimento de caixa</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Fitas decorativas / laços</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Etiquetas personalizadas (ou papel para imprimir em casa)</div>
+      </label>
+      <label class="check-item" onclick="toggle(this)">
+        <input type="checkbox"><div class="check-box">✓</div>
+        <div class="check-text">Moldes de silicone (se quiser formato diferenciado)</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">📝</span> Minha Lista de Quantidades</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="note-label">Calcule antes de ir: número de lembranças × quantidade por peça</div>
+      <textarea class="note-area" placeholder="Ex.: 30 velas → 4,5 kg de cera vegetal, 300ml de essência, 30 pavios, 30 frascos..." style="min-height:100px;" onchange="saveNote('nota-insumos',this.value)" id="nota-insumos"></textarea>
+    </div>
+  </div>
+
+  <div class="alert gold">
+    <span class="ico">💡</span>
+    <div><strong>Dica de compra</strong>Compare preços entre pelo menos 2 lojas antes de comprar em quantidade. A concentração geográfica da área permite isso facilmente — as lojas são lado a lado.</div>
+  </div>
+</div>
+
+<!-- ======================== VOLTA ======================== -->
+<div id="volta" class="section">
+  <div class="sec-title">Viagem de Volta</div>
+  <div class="sec-sub">Quarta, 03/06 · São Paulo → Santo Antônio do Monte</div>
+
+  <div class="alert teal">
+    <span class="ico">🎯</span>
+    <div><strong>Meta de chegada</strong>Samonte até 16h (18h no máximo). Para isso: saia de SP até as 7h.</div>
+  </div>
+
+  <div class="card open">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">⏱️</span> Cronograma de Volta</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">5h30</div>
+          <div class="tl-title">Acordar</div>
+          <div class="tl-desc">Café da manhã no apartamento antes de arrumar as malas.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-time">6h00 – 6h30</div>
+          <div class="tl-title">Arrumar malas e check-out</div>
+          <div class="tl-desc">Check-out pode ser feito antes das 11h. Saia cedo para aproveitar o trânsito leve de SP de manhã cedo.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot red"></div>
+          <div class="tl-time" style="color:var(--red)">7h00 — PARTIDA</div>
+          <div class="tl-title">Saída de São Paulo</div>
+          <div class="tl-desc">Pegue o carro na garagem. Às 7h o trânsito saindo de SP já é leve. GPS configurado para Santo Antônio do Monte.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-time teal">~7h45 · 1ª PARADA</div>
+          <div class="tl-title">Frango Assado (km 29,5) ou Graal Mairiporã (km 61,5)</div>
+          <div class="tl-desc">Banheiro, café, descanso rápido. 15–20 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-time">~11h00 – 12h00 · 2ª PARADA</div>
+          <div class="tl-title">Graal Perdões — km 685, BR-381</div>
+          <div class="tl-desc">Almoço na churrascaria do Graal: simples, bom e confortável. Abasteça aqui também. Duração: 45–60 min.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot muted"></div>
+          <div class="tl-time" style="color:var(--muted)">3ª Parada (opcional)</div>
+          <div class="tl-desc">Se necessário, entre Perdões e Samonte.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot red"></div>
+          <div class="tl-time" style="color:var(--red)">~14h30 – 15h30</div>
+          <div class="tl-title">Chegada em Santo Antônio do Monte</div>
+          <div class="tl-desc">Bem dentro da meta de 16h. Descanso merecido em casa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">⚡</span> Pontos de Atenção — Volta</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="alert red"><span class="ico">🚦</span><div><strong>Horário crítico</strong>Não saia depois das 8h30. Entre 9h–11h, o trânsito na saída de SP em direção a MG pode ser moderado.</div></div>
+      <div class="alert gold"><span class="ico">⛽</span><div><strong>Combustível</strong>Abastece no Graal Perdões. Do Graal até Samonte são ~100–130 km, dentro da autonomia com folga.</div></div>
+      <div class="alert teal"><span class="ico">📱</span><div><strong>Waze</strong>Deixe ativo durante toda a viagem. Sinaliza variações de velocidade, radares e obras em tempo real na BR-381.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="title"><span class="ico">📝</span> Notas da Volta</div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="note-label">Reflexões, lembretes pós-viagem, próximos passos</div>
+      <textarea class="note-area" placeholder="Contatos para follow-up, o que comprar da próxima vez, ideias que surgiram na feira..." onchange="saveNote('nota-volta',this.value)" id="nota-volta"></textarea>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:24px 0 12px;color:var(--muted);font-size:13px;">
+    <div style="font-size:24px;margin-bottom:8px;">✝️</div>
+    <div style="font-family:var(--font-body);color:var(--gold);font-size:15px;margin-bottom:6px;">"Os planos do diligente certamente tendem para a abundância."</div>
+    <div>Provérbios 21:5 · Que a viagem seja abençoada.</div>
+  </div>
+</div>
+
+<script>
+  // TAB NAVIGATION
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    // Scroll tab into view
+    btn.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ACCORDION
+  function toggleCard(header) {
+    header.parentElement.classList.toggle('open');
+  }
+
+  // CHECKLIST
+  function toggle(label) {
+    label.classList.toggle('checked');
+    updateProgress();
+    saveChecklist();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.checked');
+    const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
+    document.getElementById('progress-text').textContent = done.length + ' de ' + all.length + ' itens';
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  function saveChecklist() {
+    const states = [];
+    document.querySelectorAll('.check-item').forEach((item, i) => {
+      states.push(item.classList.contains('checked') ? '1' : '0');
+    });
+    try { localStorage.setItem('checklist', states.join(',')); } catch(e) {}
+  }
+
+  function loadChecklist() {
+    try {
+      const saved = localStorage.getItem('checklist');
+      if (!saved) return;
+      const states = saved.split(',');
+      document.querySelectorAll('.check-item').forEach((item, i) => {
+        if (states[i] === '1') item.classList.add('checked');
+      });
+      updateProgress();
+    } catch(e) {}
+  }
+
+  // NOTES
+  function saveNote(key, val) {
+    try { localStorage.setItem(key, val); } catch(e) {}
+  }
+
+  function loadNotes() {
+    ['nota-ida','nota-feira','nota-insumos','nota-volta'].forEach(k => {
+      try {
+        const v = localStorage.getItem(k);
+        if (v) {
+          const el = document.getElementById(k);
+          if (el) el.value = v;
+        }
+      } catch(e) {}
+    });
+  }
+
+  // INIT
+  window.addEventListener('DOMContentLoaded', () => {
+    loadChecklist();
+    loadNotes();
+    updateProgress();
+  });
+</script>
+</body>
+</html>
